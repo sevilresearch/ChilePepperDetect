@@ -49,31 +49,11 @@ Version 5.1 also provides dynamic, skill-specific interface responses for motion
 
 ## System Architecture
 
-```
-flowchart TD
-    A[Real camera frames] --> B[YOLO ONNX inference]
-    C[External synthetic JSON] --> D[Per-frame detections]
-    B --> D
-    D --> E[Five-frame consensus]
-    E --> F[Scene enrichment and spatial representation]
-    F --> G[YOLO vision summary]
-    H[Natural-language instruction] --> I[Local LLM via Ollama]
-    G --> I
-    R[Current robot state] --> I
-    I --> J[Plan validation and normalization]
-    J --> K{Decision}
-    K -->|REJECT| L[Rejection reason]
-    K -->|ACCEPT| M{Contains motion skills?}
-    M -->|No| Q[Read-only information response]
-    M -->|Yes| S{Data source}
-    S -->|Real| N[IK/FK and robotic motion]
-    S -->|Dummy| O[Planned sequence evaluation]
-    L --> U[Dynamic result card]
-    Q --> U
-    N --> U
-    O --> U
-    U --> P[Experimental telemetry]
-```
+![Edge-to-Fog System Architecture](images/system_architecture.jpg)
+
+*Figure 1. Edge-to-fog architecture for natural-language-controlled robotic pepper sorting, integrating visual perception, local LLM-based task planning, deterministic fallback, plan validation, and kinematic control.*
+
+The figure illustrates the physical robotic execution pipeline. The framework additionally supports synthetic detection inputs and read-only information requests without activating the robotic manipulator.
 
 
 ### Perception and spatial representation
