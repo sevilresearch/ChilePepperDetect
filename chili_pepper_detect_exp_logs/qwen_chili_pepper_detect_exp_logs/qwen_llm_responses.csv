@@ -1,0 +1,399 @@
+run_id,timestamp_utc,phase,ollama_version,model,case_id,paraphrase_idx,sent_instruction,scene_summary,received_raw_response,validated_plan_json,decision_given,json_valid,fallback_used,t1_minus_t0_ms,prompt_eval_tokens,completion_tokens,total_tokens,tokens_per_sec
+043599c10b,2026-12-01T03:39:12.131632+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC1-01,1,Pick 1 jalapeno pepper.,"[5F consensus] Total detected: 1 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=0 | Items: OBJ_1: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=97%, 5/5F, grid=MID_CENTER, xy=(21.9, -1.3) cm, dist=22.0 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Picking 1 jalapeno pepper from available detections (OBJ_1)."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}","{""support_decision"": ""ACCEPT"", ""reason"": ""Picking 1 jalapeno pepper from available detections (OBJ_1)."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 348, ""center_y"": 291, ""target_x_cm"": 21.95, ""target_y_cm"": -1.29, ""dist_cm"": 21.99, ""region"": ""MID_CENTER"", ""roll_deg"": 168, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,12909.33,1515,298,1813,76.59
+2b229467c0,2026-12-01T03:40:02.211918+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC1-02,2,Take one serrano pepper.,"[5F consensus] Total detected: 1 | JALAPENO_PEPPER=0, SERRANO_PEPPER=1, SWEET_PEPPER=0 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=95%, 5/5F, grid=MID_CENTER, xy=(20.6, -0.2) cm, dist=20.6 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Picking 1 serrano pepper as requested. Scene has 1 available serrano pepper (OBJ_1)."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}","{""support_decision"": ""ACCEPT"", ""reason"": ""Picking 1 serrano pepper as requested. Scene has 1 available serrano pepper (OBJ_1)."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 324, ""center_y"": 319, ""target_x_cm"": 20.63, ""target_y_cm"": -0.19, ""dist_cm"": 20.63, ""region"": ""MID_CENTER"", ""roll_deg"": 38, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,9896.35,1511,347,1858,76.74
+71a6eaf546,2026-12-01T03:40:48.007105+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC1-03,3,Select a sweet pepper.,"[5F consensus] Total detected: 1 | JALAPENO_PEPPER=0, SERRANO_PEPPER=0, SWEET_PEPPER=1 | Items: OBJ_1: SWEET_PEPPER [orange_sweet_pepper] (conf=96%, 5/5F, grid=MID_CENTER, xy=(21.4, 1.2) cm, dist=21.4 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Selecting 1 sweet pepper (OBJ_1) from MID_CENTER region and placing it in SWEET_PEPPER_TRAY."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}","{""support_decision"": ""ACCEPT"", ""reason"": ""Selecting 1 sweet pepper (OBJ_1) from MID_CENTER region and placing it in SWEET_PEPPER_TRAY."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 294, ""center_y"": 296, ""target_x_cm"": 21.42, ""target_y_cm"": 1.2, ""dist_cm"": 21.45, ""region"": ""MID_CENTER"", ""roll_deg"": 89, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,9065.11,1509,274,1783,76.46
+6c5904e06b,2026-12-01T03:41:35.867741+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-01,4,Sort one sweet pepper and one serrano pepper.,"[5F consensus] Total detected: 2 | JALAPENO_PEPPER=0, SERRANO_PEPPER=1, SWEET_PEPPER=1 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=97%, 5/5F, grid=BOT_CENTER, xy=(16.5, -0.8) cm, dist=16.5 cm); OBJ_2: SERRANO_PEPPER [serano_chili_pepper] (conf=93%, 5/5F, grid=MID_CENTER, xy=(24.1, -1.8) cm, dist=24.2 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 336, ""center_y"": 397, ""target_x_cm"": 16.49, ""target_y_cm"": -0.77, ""dist_cm"": 16.51, ""region"": ""BOT_CENTER"", ""roll_deg"": 173, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 359, ""center_y"": 244, ""target_x_cm"": 24.12, ""target_y_cm"": -1.78, ""dist_cm"": 24.19, ""region"": ""MID_CENTER"", ""roll_deg"": 176, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,8722.93,0,0,0,0.0
+01ac8422b7,2026-12-01T03:43:19.659685+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-01,4,Sort one sweet pepper and one serrano pepper.,"[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=92%, 5/5F, grid=BOT_CENTER, xy=(18.7, 3.0) cm, dist=18.9 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=95%, 5/5F, grid=MID_CENTER, xy=(21.9, -3.2) cm, dist=22.1 cm); OBJ_3: SERRANO_PEPPER [serano_chili_pepper] (conf=90%, 5/5F, grid=MID_RIGHT, xy=(24.4, -6.8) cm, dist=25.3 cm)","{
+  ""support_decision"": ""REJECT"",
+  ""reason"": ""The user requested sorting 1 sweet pepper, but YOLO_VISION_SUMMARY shows SWEET_PEPPER=0 (no sweet peppers detected). The scene does not contain any sweet peppers to pick and sort."",
+  ""actions"": []
+}","{""support_decision"": ""REJECT"", ""reason"": ""The user requested sorting 1 sweet pepper, but YOLO_VISION_SUMMARY shows SWEET_PEPPER=0 (no sweet peppers detected). The scene does not contain any sweet peppers to pick and sort."", ""actions"": []}",REJECT,1,0,10946.08,1629,332,1961,76.48
+9d15f4227c,2026-12-01T03:43:43.127266+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-01,4,Sort one sweet pepper and one serrano pepper.,"[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=93%, 5/5F, grid=BOT_CENTER, xy=(18.7, 3.0) cm, dist=18.9 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=96%, 5/5F, grid=MID_CENTER, xy=(21.9, -3.2) cm, dist=22.1 cm); OBJ_3: SERRANO_PEPPER [serano_chili_pepper] (conf=87%, 5/5F, grid=MID_RIGHT, xy=(24.4, -6.7) cm, dist=25.2 cm)","{
+  ""support_decision"": ""REJECT"",
+  ""reason"": ""User requested sorting 1 sweet pepper and 1 serrano pepper. However, YOLO_VISION_SUMMARY shows SWEET_PEPPER=0 available in the scene (only JALAPENO_PEPPER=1 and SERRANO_PEPPER=2 detected). Cannot fulfill the sweet pepper portion of the request."",
+  ""actions"": []
+}","{""support_decision"": ""REJECT"", ""reason"": ""User requested sorting 1 sweet pepper and 1 serrano pepper. However, YOLO_VISION_SUMMARY shows SWEET_PEPPER=0 available in the scene (only JALAPENO_PEPPER=1 and SERRANO_PEPPER=2 detected). Cannot fulfill the sweet pepper portion of the request."", ""actions"": []}",REJECT,1,0,7945.33,1629,302,1931,76.43
+076e7460a4,2026-12-01T03:44:24.574196+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-02,5,"Pick 1 jalapeno pepper first, then 2 serrano peppers.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=93%, 5/5F, grid=BOT_CENTER, xy=(18.7, 3.0) cm, dist=18.9 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=96%, 5/5F, grid=MID_CENTER, xy=(21.9, -3.2) cm, dist=22.1 cm); OBJ_3: SERRANO_PEPPER [serano_chili_pepper] (conf=85%, 5/5F, grid=MID_RIGHT, xy=(24.3, -6.8) cm, dist=25.2 cm)","The user wants me to plan a task for a DOFBOT robotic sorting manipulator.
+
+Let me analyze the inputs:
+
+1. USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+   - This specifies an exact sequence order
+   - Count for JALAPENO_PEPPER: 1
+   - Count for SERRANO_PEPPER: 2
+
+2. YOLO_VISION_SUMMARY:
+   - Total detected: 3 objects
+   - JALAPENO_PEPPER=1 (OBJ_2)
+   - SERRANO_PEPPER=2 (OBJ_1, OBJ_3)
+   - SWEET_PEPPER=0
+   
+   Available objects:
+   - OBJ_1: SERRANO_PEPPER at BOT_CENTER
+   - OBJ_2: JALAPENO_PEPPER at MID_CENTER
+   - OBJ_3: SERRANO_PEPPER at MID_RIGHT
+
+3. ROBOT_STATE:
+   - Mode: AUTONOMOUS_HW
+   - Holding: null (empty gripper)
+   - Gripper: 32 (open/closed state)
+
+Now I need to check the rules:
+
+1. EXACT SEQUENCE PRESERVATION: The user wants jalapeno first, then serrano peppers. So actions should be in that order.
+
+2. EXACT PER-CLASS QUANTITIES: 
+   - JALAPENO_PEPPER: count=1
+   - SERRANO_PEPPER: count=2
+   
+   Since the scene has exactly 1 jalapeno and 2 serranos, I can fulfill the request exactly.
+
+3. SCENE AVAILABILITY & REJECTION:
+   - JALAPENO_PEPPER: 1 available (OBJ_2) - matches request of 1
+   -","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 388, ""center_y"": 292, ""target_x_cm"": 21.88, ""target_y_cm"": -3.16, ""dist_cm"": 22.11, ""region"": ""MID_CENTER"", ""roll_deg"": 35, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 257, ""center_y"": 358, ""target_x_cm"": 18.71, ""target_y_cm"": 2.99, ""dist_cm"": 18.95, ""region"": ""BOT_CENTER"", ""roll_deg"": 47, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,19047.28,0,0,0,0.0
+4bc89bf427,2026-12-01T03:46:13.824731+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=96%, 5/5F, grid=BOT_CENTER, xy=(17.7, 0.3) cm, dist=17.7 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=95%, 5/5F, grid=MID_RIGHT, xy=(22.5, -8.1) cm, dist=23.9 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=95%, 5/5F, grid=MID_CENTER, xy=(24.4, 1.1) cm, dist=24.5 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_2)
+- SERRANO_PEPPER=0
+- SWEET_PEPPER=2 (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available: 2) ✓
+- 1 jalapeno pepper (available: 1) ✓
+
+This is a valid request. I need to create actions in the exact sequence requested by the user instruction. The instruction says ""Take 2 sweet peppers, one jalapeno pepper"" - so the order should be:
+1. First action: 2 sweet peppers
+2. Second action: 1 jalapeno pepper
+
+Since no specific IDs or grid preferences are mentioned, I'll use the default behavior (closest object first) for each PICK_AND_PLACE action.
+
+Let me construct the JSON response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper as requested."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}
+```
+
+Wait, I need to check the rules again:
+- Rule 2 says when count > 1 is requested for a","{""support_decision"": ""ACCEPT"", ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper as requested."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 314, ""center_y"": 373, ""target_x_cm"": 17.7, ""target_y_cm"": 0.28, ""dist_cm"": 17.7, ""region"": ""BOT_CENTER"", ""roll_deg"": 8, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 489, ""center_y"": 278, ""target_x_cm"": 22.47, ""target_y_cm"": -8.13, ""dist_cm"": 23.9, ""region"": ""MID_RIGHT"", ""roll_deg"": 64, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,9762.89,1629,384,2013,77.62
+257025cd14,2026-12-01T03:47:32.900982+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=95%, 5/5F, grid=BOT_CENTER, xy=(18.7, -0.2) cm, dist=18.7 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=96%, 5/5F, grid=MID_RIGHT, xy=(23.2, -9.8) cm, dist=25.2 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=94%, 5/5F, grid=MID_CENTER, xy=(25.6, 0.7) cm, dist=25.6 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER: 1 available (OBJ_2)
+- SERRANO_PEPPER: 0 available
+- SWEET_PEPPER: 2 available (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available count = 2, so we can fulfill this)
+- 1 jalapeno pepper (available count = 1, so we can fulfill this)
+
+This is a valid request since both classes have sufficient availability.
+
+I need to create actions in the exact sequence requested:
+1. First: 2 sweet peppers
+2. Second: 1 jalapeno pepper
+
+For each action, I should NOT set target_object_id when count > 1 (for the sweet peppers), and for the jalapeno pepper with count=1, I could optionally set target_object_id but since it's a single item request without explicit ID specification, I'll leave it open for dynamic selection.
+
+Actually, looking at the rules more carefully:
+- When `count > 1` is requested, do NOT set `""target_object_id""` on that action so the executor can dynamically pick each subsequent item
+- When `count = 1`, I could set target_object_id if specified, but since no specific ID was mentioned in the instruction, I should leave it open
+
+So my actions should be:
+1. PICK_AND_PLACE for SWEET_PEPPER with count=2 (no target_object_id)
+2. PICK_AND_PLACE for JALAPENO_PEPPER with count=1 (no target_object_id since no specific ID was requested)
+
+Let me construct the JSON response following the exact format","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 324, ""center_y"": 353, ""target_x_cm"": 18.69, ""target_y_cm"": -0.19, ""dist_cm"": 18.69, ""region"": ""BOT_CENTER"", ""roll_deg"": 171, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 522, ""center_y"": 263, ""target_x_cm"": 23.18, ""target_y_cm"": -9.83, ""dist_cm"": 25.18, ""region"": ""MID_RIGHT"", ""roll_deg"": 65, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,9946.06,0,0,0,0.0
+87f41eab98,2026-12-01T03:48:42.285602+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=96%, 5/5F, grid=BOT_CENTER, xy=(18.9, -1.6) cm, dist=18.9 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=96%, 5/5F, grid=MID_RIGHT, xy=(22.2, -11.1) cm, dist=24.8 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=95%, 5/5F, grid=MID_CENTER, xy=(24.8, -1.3) cm, dist=24.9 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER: 1 available (OBJ_2)
+- SERRANO_PEPPER: 0 available
+- SWEET_PEPPER: 2 available (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available count = 2, so I can fulfill this)
+- 1 jalapeno pepper (available count = 1, so I can fulfill this)
+
+This is a valid request. I need to create actions in the exact sequence requested by the user instruction. The instruction says ""Take 2 sweet peppers, one jalapeno pepper"" - so the order should be:
+1. First action: Pick and place 2 sweet peppers
+2. Second action: Pick and place 1 jalapeno pepper
+
+Since no specific object IDs or grid regions are specified in the user instruction, I should omit target_object_id and region_preference (default is closest object first).
+
+Let me construct the JSON response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper. Scene has sufficient quantities for both requests."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}}","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 353, ""center_y"": 349, ""target_x_cm"": 18.87, ""target_y_cm"": -1.55, ""dist_cm"": 18.93, ""region"": ""BOT_CENTER"", ""roll_deg"": 175, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 545, ""center_y"": 283, ""target_x_cm"": 22.19, ""target_y_cm"": -11.05, ""dist_cm"": 24.79, ""region"": ""MID_RIGHT"", ""roll_deg"": 55, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,9365.81,0,0,0,0.0
+a9bea01193,2026-12-01T03:49:45.074476+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=95%, 5/5F, grid=BOT_CENTER, xy=(17.9, 0.8) cm, dist=17.9 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=92%, 5/5F, grid=MID_RIGHT, xy=(21.9, -7.2) cm, dist=23.1 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=94%, 5/5F, grid=MID_CENTER, xy=(24.8, 1.4) cm, dist=24.9 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_2)
+- SERRANO_PEPPER=0
+- SWEET_PEPPER=2 (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available: 2) ✓
+- 1 jalapeno pepper (available: 1) ✓
+
+This is a valid request. I need to create actions in the exact sequence requested by the user instruction. The instruction says ""Take 2 sweet peppers, one jalapeno pepper"" - so the order should be:
+1. First action: 2 sweet peppers
+2. Second action: 1 jalapeno pepper
+
+For each PICK_AND_PLACE action:
+- When count > 1, I should NOT set target_object_id (let the system pick dynamically)
+- For the jalapeno pepper with count=1, I could optionally set target_object_id if specified, but since no specific ID was mentioned in the instruction, I'll leave it unspecified
+
+Let me construct the response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper. Available objects: 2 sweet peppers (OBJ_1, OBJ_3) and 1 jalapeno pepper (OBJ_2)."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"":","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 302, ""center_y"": 369, ""target_x_cm"": 17.89, ""target_y_cm"": 0.85, ""dist_cm"": 17.91, ""region"": ""BOT_CENTER"", ""roll_deg"": 177, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 471, ""center_y"": 289, ""target_x_cm"": 21.95, ""target_y_cm"": -7.23, ""dist_cm"": 23.11, ""region"": ""MID_RIGHT"", ""roll_deg"": 62, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,9880.96,0,0,0,0.0
+1661696466,2026-12-01T03:50:54.415007+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=96%, 5/5F, grid=BOT_CENTER, xy=(18.1, 0.8) cm, dist=18.1 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=94%, 5/5F, grid=MID_RIGHT, xy=(21.1, -8.3) cm, dist=22.6 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=94%, 5/5F, grid=MID_CENTER, xy=(23.7, 0.4) cm, dist=23.7 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER: 1 available (OBJ_2)
+- SERRANO_PEPPER: 0 available
+- SWEET_PEPPER: 2 available (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available count = 2, so we can fulfill this)
+- 1 jalapeno pepper (available count = 1, so we can fulfill this)
+
+This is a valid request since both classes have sufficient availability.
+
+I need to create actions in the exact sequence requested:
+1. First: 2 sweet peppers
+2. Second: 1 jalapeno pepper
+
+For each action, I should NOT set target_object_id or region_preference when count > 1, so the executor can dynamically pick from live detections.
+
+Let me construct the JSON response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}
+```
+
+Wait, I need to check the rules again:
+- Rule 2 says: When `count > 1` is requested for a class","{""support_decision"": ""ACCEPT"", ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 304, ""center_y"": 365, ""target_x_cm"": 18.09, ""target_y_cm"": 0.76, ""dist_cm"": 18.11, ""region"": ""BOT_CENTER"", ""roll_deg"": 180, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 491, ""center_y"": 307, ""target_x_cm"": 21.06, ""target_y_cm"": -8.26, ""dist_cm"": 22.62, ""region"": ""MID_RIGHT"", ""roll_deg"": 61, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,10754.48,1629,384,2013,77.69
+d4e41a2581,2026-12-01T03:52:07.316368+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=95%, 5/5F, grid=BOT_CENTER, xy=(18.3, -1.6) cm, dist=18.4 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=93%, 5/5F, grid=MID_RIGHT, xy=(21.8, -10.2) cm, dist=24.1 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=94%, 5/5F, grid=MID_CENTER, xy=(24.4, -1.5) cm, dist=24.4 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_2)
+- SERRANO_PEPPER=0
+- SWEET_PEPPER=2 (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available: 2) ✓
+- 1 jalapeno pepper (available: 1) ✓
+
+This is a valid request. I need to create actions in the exact sequence requested by the user instruction. The instruction says ""Take 2 sweet peppers, one jalapeno pepper"" - so the order should be:
+1. First action: Pick and place 2 sweet peppers
+2. Second action: Pick and place 1 jalapeno pepper
+
+Since no specific IDs or grid preferences are mentioned, I'll use the default behavior (closest object first) for each PICK_AND_PLACE action.
+
+Let me construct the JSON response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper as requested."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}
+```
+
+Wait, I need to check the rules again. Rule 2 says:
+- When `","{""support_decision"": ""ACCEPT"", ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper as requested."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 354, ""center_y"": 360, ""target_x_cm"": 18.33, ""target_y_cm"": -1.61, ""dist_cm"": 18.4, ""region"": ""BOT_CENTER"", ""roll_deg"": 168, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 529, ""center_y"": 291, ""target_x_cm"": 21.81, ""target_y_cm"": -10.21, ""dist_cm"": 24.08, ""region"": ""MID_RIGHT"", ""roll_deg"": 55, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,10547.09,1630,384,2014,77.42
+42c7fc85e7,2026-12-01T03:53:16.899876+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=96%, 5/5F, grid=BOT_CENTER, xy=(17.9, 2.5) cm, dist=18.1 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=94%, 5/5F, grid=MID_RIGHT, xy=(20.8, -6.8) cm, dist=21.9 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=94%, 5/5F, grid=MID_CENTER, xy=(23.8, 1.4) cm, dist=23.8 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_2)
+- SERRANO_PEPPER=0
+- SWEET_PEPPER=2 (OBJ_1 and OBJ_3)
+
+The user wants:
+- 2 sweet peppers (available: 2) ✓
+- 1 jalapeno pepper (available: 1) ✓
+
+This is a valid request. I need to create actions in the exact sequence requested by the user instruction. The instruction says ""Take 2 sweet peppers, one jalapeno pepper"" - so the order should be:
+1. First action: 2 sweet peppers
+2. Second action: 1 jalapeno pepper
+
+For each PICK_AND_PLACE action:
+- When count > 1, I should NOT set target_object_id (let the system pick dynamically)
+- For the jalapeno pepper with count=1, I could optionally set target_object_id if specified, but since no specific ID was mentioned in the instruction, I'll leave it unspecified
+
+Let me construct the response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper. Available objects: 2 sweet peppers (OBJ_1, OBJ_3) and 1 jalapeno pepper (OBJ_2)."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"":","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 267, ""center_y"": 369, ""target_x_cm"": 17.87, ""target_y_cm"": 2.52, ""dist_cm"": 18.05, ""region"": ""BOT_CENTER"", ""roll_deg"": 1, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 462, ""center_y"": 313, ""target_x_cm"": 20.81, ""target_y_cm"": -6.8, ""dist_cm"": 21.89, ""region"": ""MID_RIGHT"", ""roll_deg"": 70, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,10158.26,0,0,0,0.0
+b070cfe205,2026-12-01T03:54:52.678581+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=96%, 5/5F, grid=BOT_CENTER, xy=(16.1, 0.6) cm, dist=16.1 cm); OBJ_2: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=92%, 5/5F, grid=MID_RIGHT, xy=(21.1, -7.5) cm, dist=22.4 cm); OBJ_3: SWEET_PEPPER [orange_sweet_pepper] (conf=95%, 5/5F, grid=MID_CENTER, xy=(23.8, 1.1) cm, dist=23.8 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 308, ""center_y"": 404, ""target_x_cm"": 16.13, ""target_y_cm"": 0.58, ""dist_cm"": 16.14, ""region"": ""BOT_CENTER"", ""roll_deg"": 170, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 477, ""center_y"": 306, ""target_x_cm"": 21.13, ""target_y_cm"": -7.55, ""dist_cm"": 22.44, ""region"": ""MID_RIGHT"", ""roll_deg"": 52, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,8741.86,0,0,0,0.0
+44543c6cb5,2026-12-01T03:56:58.010438+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC2-03,6,"Take 2 sweet peppers, one jalapeno pepper.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=0, SWEET_PEPPER=2 | Items: OBJ_1: SWEET_PEPPER [red_sweet_pepper] (conf=97%, 5/5F, grid=BOT_CENTER, xy=(16.4, -0.6) cm, dist=16.4 cm); OBJ_2: SWEET_PEPPER [orange_sweet_pepper] (conf=96%, 5/5F, grid=MID_CENTER, xy=(24.4, 0.6) cm, dist=24.4 cm); OBJ_3: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=94%, 5/5F, grid=MID_RIGHT, xy=(24.1, -8.9) cm, dist=25.7 cm)","The user wants me to sort peppers according to their instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+
+Let me analyze the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_3)
+- SERRANO_PEPPER=0
+- SWEET_PEPPER=2 (OBJ_1 and OBJ_2)
+
+The user wants:
+- 2 sweet peppers (available: 2) ✓
+- 1 jalapeno pepper (available: 1) ✓
+
+This is a valid request. I need to create actions in the exact sequence requested by the user instruction. The instruction says ""Take 2 sweet peppers, one jalapeno pepper"" - so the order should be:
+1. First action: 2 sweet peppers
+2. Second action: 1 jalapeno pepper
+
+Since no specific IDs or grid preferences are mentioned, I'll use the default behavior (closest object first) for each PICK_AND_PLACE action.
+
+Let me construct the JSON response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper as requested."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}}
+  ]
+}
+```
+
+Wait, I need to check the rules again. Rule 2 says:
+- When `count > 1` is","{""support_decision"": ""ACCEPT"", ""reason"": ""Sorting 2 sweet peppers first, then 1 jalapeno pepper as requested."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_2""], ""target_object_id"": ""OBJ_1"", ""center_x"": 333, ""center_y"": 398, ""target_x_cm"": 16.44, ""target_y_cm"": -0.62, ""dist_cm"": 16.45, ""region"": ""BOT_CENTER"", ""roll_deg"": 169, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 504, ""center_y"": 244, ""target_x_cm"": 24.11, ""target_y_cm"": -8.89, ""dist_cm"": 25.7, ""region"": ""MID_RIGHT"", ""roll_deg"": 58, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,0,10559.48,1629,384,2013,74.19
+a62945b7b6,2026-12-01T03:58:24.148960+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-01,7,"Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.","[5F consensus] Total detected: 3 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=1 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=94%, 5/5F, grid=BOT_CENTER, xy=(17.3, -2.0) cm, dist=17.4 cm); OBJ_2: SWEET_PEPPER [red_sweet_pepper] (conf=94%, 5/5F, grid=MID_RIGHT, xy=(25.4, -5.1) cm, dist=25.9 cm); OBJ_3: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=96%, 5/5F, grid=MID_CENTER, xy=(25.9, 2.2) cm, dist=26.0 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 1 jalapeno pepper first, then 1 serrano pepper, and finally 1 sweet pepper. All requested classes are available in the scene."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1}},","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 272, ""center_y"": 206, ""target_x_cm"": 25.87, ""target_y_cm"": 2.21, ""dist_cm"": 25.96, ""region"": ""MID_CENTER"", ""roll_deg"": 43, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 361, ""center_y"": 386, ""target_x_cm"": 17.33, ""target_y_cm"": -1.96, ""dist_cm"": 17.44, ""region"": ""BOT_CENTER"", ""roll_deg"": 157, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 429, ""center_y"": 211, ""target_x_cm"": 25.36, ""target_y_cm"": -5.13, ""dist_cm"": 25.87, ""region"": ""MID_RIGHT"", ""roll_deg"": 84, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,9644.19,0,0,0,0.0
+0c93c71057,2026-12-01T04:00:29.342975+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-02,8,"Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.","[5F consensus] Total detected: 5 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=3 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=93%, 5/5F, grid=BOT_RIGHT, xy=(16.0, -5.2) cm, dist=16.9 cm); OBJ_2: SWEET_PEPPER [yellow_sweet_pepper] (conf=94%, 5/5F, grid=MID_RIGHT, xy=(22.8, -6.8) cm, dist=23.8 cm); OBJ_3: SWEET_PEPPER [red_sweet_pepper] (conf=79%, 5/5F, grid=MID_CENTER, xy=(24.1, 3.5) cm, dist=24.4 cm); OBJ_4: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=79%, 5/5F, grid=MID_CENTER, xy=(24.5, 3.4) cm, dist=24.7 cm); OBJ_5: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=TOP_CENTER, xy=(29.0, -3.9) cm, dist=29.3 cm)","The user wants me to sort peppers in a specific order:
+1. One serrano pepper
+2. One jalapeno pepper
+3. Two sweet peppers
+
+Let me check the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_4)
+- SERRANO_PEPPER=1 (OBJ_1)
+- SWEET_PEPPER=3 (OBJ_2, OBJ_3, OBJ_5)
+
+The user wants:
+- 1 serrano pepper (available: 1) ✓
+- 1 jalapeno pepper (available: 1) ✓
+- 2 sweet peppers (available: 3) ✓
+
+All requested items are available. I need to create actions in the exact sequence requested by the user.
+
+The order is:
+1. Serrano pepper (count: 1)
+2. Jalapeno pepper (count: 1)
+3. Sweet pepper (count: 2)
+
+Since no specific IDs or grid preferences are mentioned, I'll use default behavior (closest object first).
+
+Let me construct the JSON response:
+
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 1 serrano pepper, then 1 jalapeno pepper, and finally 2 sweet peppers."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 428, ""center_y"": 410, ""target_x_cm"": 16.03, ""target_y_cm"": -5.25, ""dist_cm"": 16.87, ""region"": ""BOT_RIGHT"", ""roll_deg"": 147, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_4""], ""target_object_id"": ""OBJ_4"", ""center_x"": 246, ""center_y"": 236, ""target_x_cm"": 24.49, ""target_y_cm"": 3.43, ""dist_cm"": 24.73, ""region"": ""MID_CENTER"", ""roll_deg"": 43, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3""], ""target_object_id"": ""OBJ_2"", ""center_x"": 462, ""center_y"": 265, ""target_x_cm"": 22.81, ""target_y_cm"": -6.76, ""dist_cm"": 23.79, ""region"": ""MID_RIGHT"", ""roll_deg"": 165, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,8733.75,0,0,0,0.0
+b1a872e881,2026-12-01T04:02:27.504864+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-02,8,"Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.","[5F consensus] Total detected: 5 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=3 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=92%, 5/5F, grid=BOT_CENTER, xy=(16.2, -3.3) cm, dist=16.5 cm); OBJ_2: SWEET_PEPPER [yellow_sweet_pepper] (conf=96%, 5/5F, grid=MID_RIGHT, xy=(21.7, -6.1) cm, dist=22.6 cm); OBJ_3: SWEET_PEPPER [red_sweet_pepper] (conf=86%, 5/5F, grid=MID_CENTER, xy=(24.5, 4.0) cm, dist=24.8 cm); OBJ_4: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=80%, 5/5F, grid=MID_CENTER, xy=(24.8, 4.0) cm, dist=25.1 cm); OBJ_5: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=TOP_CENTER, xy=(28.4, -2.2) cm, dist=28.4 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 1 serrano pepper, then 1 jalapeno pepper, and finally 2","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 389, ""center_y"": 408, ""target_x_cm"": 16.19, ""target_y_cm"": -3.33, ""dist_cm"": 16.53, ""region"": ""BOT_CENTER"", ""roll_deg"": 165, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_4""], ""target_object_id"": ""OBJ_4"", ""center_x"": 233, ""center_y"": 230, ""target_x_cm"": 24.77, ""target_y_cm"": 4.05, ""dist_cm"": 25.1, ""region"": ""MID_CENTER"", ""roll_deg"": 57, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3""], ""target_object_id"": ""OBJ_2"", ""center_x"": 448, ""center_y"": 288, ""target_x_cm"": 21.72, ""target_y_cm"": -6.07, ""dist_cm"": 22.55, ""region"": ""MID_RIGHT"", ""roll_deg"": 164, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,8639.87,0,0,0,0.0
+a950da8bb1,2026-12-01T04:04:13.156606+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-02,8,"Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.","[5F consensus] Total detected: 5 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=3 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=79%, 5/5F, grid=BOT_CENTER, xy=(16.2, -3.0) cm, dist=16.5 cm); OBJ_2: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=MID_RIGHT, xy=(22.9, -5.9) cm, dist=23.6 cm); OBJ_3: SWEET_PEPPER [red_sweet_pepper] (conf=74%, 5/5F, grid=MID_CENTER, xy=(23.9, 3.6) cm, dist=24.2 cm); OBJ_4: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=89%, 5/5F, grid=MID_CENTER, xy=(24.2, 3.7) cm, dist=24.5 cm); OBJ_5: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=TOP_CENTER, xy=(28.6, -1.5) cm, dist=28.6 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 1 serrano pepper, then 1 jalapeno pepper, and finally 2 sweet peppers as requested."",
+  ""actions"": [
+    {""skill"": ""P","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 382, ""center_y"": 407, ""target_x_cm"": 16.25, ""target_y_cm"": -2.99, ""dist_cm"": 16.52, ""region"": ""BOT_CENTER"", ""roll_deg"": 151, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_4""], ""target_object_id"": ""OBJ_4"", ""center_x"": 241, ""center_y"": 242, ""target_x_cm"": 24.21, ""target_y_cm"": 3.67, ""dist_cm"": 24.49, ""region"": ""MID_CENTER"", ""roll_deg"": 24, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3""], ""target_object_id"": ""OBJ_2"", ""center_x"": 444, ""center_y"": 263, ""target_x_cm"": 22.91, ""target_y_cm"": -5.86, ""dist_cm"": 23.65, ""region"": ""MID_RIGHT"", ""roll_deg"": 158, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,8819.58,0,0,0,0.0
+0c7c259a22,2026-12-01T04:05:42.184108+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-02,8,"Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.","[5F consensus] Total detected: 4 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=2 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=93%, 5/5F, grid=BOT_CENTER, xy=(17.1, -2.6) cm, dist=17.3 cm); OBJ_2: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=MID_RIGHT, xy=(22.9, -7.2) cm, dist=24.0 cm); OBJ_3: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=94%, 5/5F, grid=MID_CENTER, xy=(24.7, 3.0) cm, dist=24.9 cm); OBJ_4: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=TOP_CENTER, xy=(29.1, -2.9) cm, dist=29.3 cm)","The user wants me to sort peppers according to a specific sequence:
+1. One serrano pepper
+2. One jalapeno pepper
+3. Two sweet peppers
+
+Let me check the YOLO_VISION_SUMMARY:
+- JALAPENO_PEPPER=1 (OBJ_3)
+- SERRANO_PEPPER=1 (OBJ_1)
+- SWEET_PEPPER=2 (OBJ_2, OBJ_4)
+
+The scene has exactly what's needed:
+- 1 serrano pepper available
+- 1 jalapeno pepper available
+- 2 sweet peppers available
+
+So I can fulfill the request with count: 1 for each class in the exact order requested.
+
+According to the rules:
+1. EXACT SEQUENCE PRESERVATION - Order actions as requested
+2. EXACT PER-CLASS QUANTITIES - Use count: 1 for serrano, count: 1 for jalapeno, count: 2 for sweet peppers
+3. No specific IDs or grid preferences mentioned, so omit those fields
+
+The output should be:
+```json
+{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 1 serrano pepper, then 1 jalapeno pepper, and finally 2 sweet peppers."",
+  ""actions"": [
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1}},
+    {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 374, ""center_y"": 391, ""target_x_cm"": 17.07, ""target_y_cm"": -2.59, ""dist_cm"": 17.27, ""region"": ""BOT_CENTER"", ""roll_deg"": 161, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 256, ""center_y"": 231, ""target_x_cm"": 24.72, ""target_y_cm"": 2.95, ""dist_cm"": 24.9, ""region"": ""MID_CENTER"", ""roll_deg"": 33, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 470, ""center_y"": 263, ""target_x_cm"": 22.9, ""target_y_cm"": -7.16, ""dist_cm"": 23.99, ""region"": ""MID_RIGHT"", ""roll_deg"": 154, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,9649.14,0,0,0,0.0
+ff454b31b7,2026-12-01T04:08:04.605416+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-02,8,"Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.","[5F consensus] Total detected: 5 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=3 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=93%, 5/5F, grid=BOT_CENTER, xy=(16.2, -3.5) cm, dist=16.6 cm); OBJ_2: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=MID_RIGHT, xy=(22.0, -8.4) cm, dist=23.6 cm); OBJ_3: SWEET_PEPPER [red_sweet_pepper] (conf=62%, 5/5F, grid=MID_CENTER, xy=(24.3, 2.0) cm, dist=24.4 cm); OBJ_4: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=89%, 5/5F, grid=MID_CENTER, xy=(24.6, 1.9) cm, dist=24.6 cm); OBJ_5: SWEET_PEPPER [yellow_sweet_pepper] (conf=95%, 5/5F, grid=TOP_CENTER, xy=(28.3, -3.4) cm, dist=28.5 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting 1 serrano pepper, then 1 jalapeno pepper, and finally 2 sweet peppers as requested."",
+  ""actions"": [
+    {""skill"": ""P","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 393, ""center_y"": 408, ""target_x_cm"": 16.19, ""target_y_cm"": -3.53, ""dist_cm"": 16.57, ""region"": ""BOT_CENTER"", ""roll_deg"": 155, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_4""], ""target_object_id"": ""OBJ_4"", ""center_x"": 278, ""center_y"": 234, ""target_x_cm"": 24.57, ""target_y_cm"": 1.92, ""dist_cm"": 24.64, ""region"": ""MID_CENTER"", ""roll_deg"": 39, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3""], ""target_object_id"": ""OBJ_2"", ""center_x"": 495, ""center_y"": 281, ""target_x_cm"": 22.02, ""target_y_cm"": -8.44, ""dist_cm"": 23.58, ""region"": ""MID_RIGHT"", ""roll_deg"": 161, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,9024.75,0,0,0,0.0
+1d88601caa,2026-12-01T04:10:36.158873+00:00,MODEL_BY_MODEL,0.40.19,qwen3.5:9b,TC3-03,9,"Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.","[5F consensus] Total detected: 5 | JALAPENO_PEPPER=1, SERRANO_PEPPER=1, SWEET_PEPPER=3 | Items: OBJ_1: SERRANO_PEPPER [serano_chili_pepper] (conf=91%, 5/5F, grid=BOT_CENTER, xy=(14.2, -1.9) cm, dist=14.4 cm); OBJ_2: SWEET_PEPPER [red_sweet_pepper] (conf=90%, 5/5F, grid=MID_CENTER, xy=(20.9, -1.6) cm, dist=21.0 cm); OBJ_3: SWEET_PEPPER [yellow_sweet_pepper] (conf=94%, 5/5F, grid=MID_LEFT, xy=(20.4, 6.5) cm, dist=21.4 cm); OBJ_4: SWEET_PEPPER [orange_sweet_pepper] (conf=94%, 5/5F, grid=BOT_RIGHT, xy=(19.9, -8.8) cm, dist=21.7 cm); OBJ_5: JALAPENO_PEPPER [jalapeno_chili_pepper] (conf=95%, 5/5F, grid=TOP_CENTER, xy=(28.5, 1.4) cm, dist=28.5 cm)","{
+  ""support_decision"": ""ACCEPT"",
+  ""reason"": ""Sorting","{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 3, ""requested_count"": 3, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 355, ""center_y"": 306, ""target_x_cm"": 20.94, ""target_y_cm"": -1.62, ""dist_cm"": 21.0, ""region"": ""MID_CENTER"", ""roll_deg"": 34, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 359, ""center_y"": 446, ""target_x_cm"": 14.25, ""target_y_cm"": -1.9, ""dist_cm"": 14.38, ""region"": ""BOT_CENTER"", ""roll_deg"": 13, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_5""], ""target_object_id"": ""OBJ_5"", ""center_x"": 291, ""center_y"": 150, ""target_x_cm"": 28.5, ""target_y_cm"": 1.35, ""dist_cm"": 28.53, ""region"": ""TOP_CENTER"", ""roll_deg"": 172, ""ik_reachable"": 1, ""fk_verified"": 1}}]}",ACCEPT,1,1,10067.98,0,0,0,0.0

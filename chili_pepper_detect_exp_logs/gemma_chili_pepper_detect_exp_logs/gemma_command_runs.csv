@@ -1,0 +1,712 @@
+run_id;timestamp_utc;phase;ollama_version;model;execution_mode;isolated_single_model;motion_executed;case_id;paraphrase_idx;sentence_length_chars;sentence_word_count;sent_instruction;scene_id;scene_source;scene_total_objects;scene_jalapeno_cnt;scene_serrano_cnt;scene_sweet_cnt;received_raw_response;raw_response_chars;json_valid;fallback_used;decision_given;motion_plan_json;planned_action_count;planned_pick_count;expected_decision;decision_match;expected_sequence;actual_sequence;sequence_match;user_eval_1_0;t1_minus_t0_ms;t2_minus_t1_ms;t3_minus_t2_ms;t3_minus_t0_ms;ollama_total_duration_ms;ollama_load_duration_ms;ollama_prompt_eval_duration_ms;ollama_eval_duration_ms;prompt_eval_tokens;completion_tokens;total_tokens;tokens_per_sec;status;reason
+74ce37f70f;2026-12-01T02:26:11.181770+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC1-01;1;23;4;Pick 1 jalapeno pepper.;cam_TC1-01_8bb780;CONSENSUS_5F_YOLO;1;1;0;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper.""
+    *   YOLO_VISION_SUMMARY: 1 JALAPENO_PEPPER detected (OBJ_1, MID_CENTER, dist=22.0 cm).
+    *   ROBOT_STATE: Mode is AUTONOMOUS_HW, holding nothing, gripper is 32.
+
+    *   The user wants 1 jalapeno pepper.
+    *   The vision system sees 1 jalapeno pepper (OBJ_1).
+    *   The request is feasible.
+
+    *   Skill: `PICK_AND_PLACE`
+    *   `object_class`: `JALAPENO_PEPPER`
+    *   `target_tray`: `JALAPENO_PEPPER_TRAY` (based on rule 5)
+    *   `count`: 1
+    *   `target_object_id`: Since the user didn't specify an ID but there is only one, I can either omit it (defaulting to closest) or include it. The prompt says ""If USER_INSTRUCTION names a specific single ID... set target_object_id"". It doesn't explicitly say to set it if not named, but since there's only one, it's safe. However, the rule says ""Otherwise, omit target_object_id and region_preference (default is closest object first)"". I will omit them to follow the ""Otherwise"" clause strictly.
+
+    *   `support_decision`: ""ACCEPT""
+    *   `reason`: ""Picking 1 jalapeno pepper as requested.""
+    *   `actions`: List containing one `PICK_AND_PLACE` action.
+
+    *   Rule 1 (Sequence): Only one action.
+    *   Rule";1227;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 260, ""center_y"": 294, ""target_x_cm"": 21.79, ""target_y_cm"": 2.79, ""dist_cm"": 21.97, ""region"": ""MID_CENTER"", ""roll_deg"": 173, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";1;1;ACCEPT;1;;JALAPENO_PEPPER;0;1;50011.06;1.4;12311.61;62324.07;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+4722d8afdc;2026-12-01T02:27:16.916259+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC1-02;2;24;4;Take one serrano pepper.;cam_TC1-02_8ffa51;CONSENSUS_5F_YOLO;1;0;1;0;"*   USER_INSTRUCTION: ""Take one serrano pepper.""
+    *   YOLO_VISION_SUMMARY: 1 SERRANO_PEPPER detected (OBJ_1, MID_CENTER, dist=22.9 cm).
+    *   ROBOT_STATE: Mode: AUTONOMOUS_HW, holding: null, gripper: 32.
+
+    *   The user wants 1 SERRANO_PEPPER.
+    *   The vision system confirms 1 SERRANO_PEPPER is available (OBJ_1).
+    *   The robot is ready (holding: null).
+
+    *   Skill: `PICK_AND_PLACE`
+    *   `object_class`: ""SERRANO_PEPPER""
+    *   `target_tray`: ""SERRANO_PEPPER_TRAY""
+    *   `count`: 1
+    *   `target_object_id`: ""OBJ_1"" (since it's a specific request for one and only one is available, or I can just use the class. However, since there's only one, specifying the ID is safer, but the prompt says ""If USER_INSTRUCTION names a specific single ID... set target_object_id"". It doesn't name the ID, but it's a single item request. Let's check the rules again.)
+    *   Rule 3: ""If USER_INSTRUCTION names a specific single ID... set target_object_id"". It doesn't name the ID.
+    *   Rule 2: ""When count > 1... do NOT set target_object_id"".
+    *   Rule 3: ""Otherwise, omit target_object_id and region_preference (default is closest object first).""";1165;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 254, ""center_y"": 275, ""target_x_cm"": 22.68, ""target_y_cm"": 3.06, ""dist_cm"": 22.89, ""region"": ""MID_CENTER"", ""roll_deg"": 46, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";1;1;ACCEPT;1;;SERRANO_PEPPER;0;1;12778.57;1.42;12490.93;25270.92;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+5b8f9ff45d;2026-12-01T02:29:37.512752+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC1-03;3;22;4;Select a sweet pepper.;cam_TC1-03_a4373a;CONSENSUS_5F_YOLO;1;0;0;1;"*   USER_INSTRUCTION: ""Select a sweet pepper.""
+    *   YOLO_VISION_SUMMARY: 1 SWEET_PEPPER (OBJ_1) at MID_CENTER.
+    *   ROBOT_STATE: Mode AUTONOMOUS_HW, holding nothing, gripper closed (32).
+
+    *   The user wants to ""Select a sweet pepper"". In the context of this robot, ""Select"" usually implies picking it up and placing it in its corresponding tray (SWEET_PEPPER_TRAY).
+    *   The vision summary shows 1 SWEET_PEPPER (OBJ_1).
+    *   The count is 1.
+
+    *   Skill: `PICK_AND_PLACE`
+    *   `object_class`: `SWEET_PEPPER`
+    *   `target_tray`: `SWEET_PEPPER_TRAY`
+    *   `count`: 1
+    *   `target_object_id`: Since the user didn't specify an ID but there is only one, I can either leave it out (defaulting to closest) or include it. However, the instructions say ""If USER_INSTRUCTION names a specific single ID... set target_object_id"". It doesn't explicitly say to set it if not named, but since there's only one, it's safe. Let's check the rules again. ""Otherwise, omit target_object_id and region_preference (default is closest object first).""
+    *   Wait, the instruction is ""Select a sweet pepper"". I should provide the action to pick and place it.
+
+    *   `support_decision`: ""ACCEPT""
+    *   `reason`: ""Picking 1 sweet pepper as requested.""
+    *   `actions`:";1278;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 277, ""center_y"": 308, ""target_x_cm"": 20.84, ""target_y_cm"": 2.0, ""dist_cm"": 20.94, ""region"": ""MID_CENTER"", ""roll_deg"": 79, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";1;1;ACCEPT;1;;SWEET_PEPPER;0;1;6831.46;1.51;12017.24;18850.2;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+5c57b46768;2026-12-01T02:30:48.304220+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-01;4;45;8;Sort one sweet pepper and one serrano pepper.;cam_TC2-01_59b68c;CONSENSUS_5F_YOLO;2;0;1;1;"*   USER_INSTRUCTION: ""Sort one sweet pepper and one serrano pepper.""
+    *   YOLO_VISION_SUMMARY:
+        *   OBJ_1: SWEET_PEPPER (BOT_CENTER, dist=17.9)
+        *   OBJ_2: SERRANO_PEPPER (MID_CENTER, dist=25.3)
+    *   ROBOT_STATE: mode=""AUTONOMOUS_HW"", holding=null, gripper=32.
+
+    *   Action 1: Sort one sweet pepper.
+        *   Class: SWEET_PEPPER
+        *   Count: 1
+        *   Target Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort one serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+
+    *   SWEET_PEPPER count: 1 (Available: 1)
+    *   SERRANO_PEPPER count: 1 (Available: 1)
+    *   Decision: ACCEPT.
+
+    *   Action 1: `PICK_AND_PLACE`
+        *   `object_class`: ""SWEET_PEPPER""
+        *   `target_tray`: ""SWEET_PEPPER_TRAY""
+        *   `count`: 1
+    *   Action 2: `PICK_AND_PLACE`
+        *   `object_class`: ""SERRANO_PEPPER""
+        *   `target_tray`: ""SERRANO_PEPPER_TRAY""
+        *   `count`: 1
+
+    *   No specific IDs or grid preferences were";1032;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 307, ""center_y"": 369, ""target_x_cm"": 17.89, ""target_y_cm"": 0.62, ""dist_cm"": 17.9, ""region"": ""BOT_CENTER"", ""roll_deg"": 172, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 346, ""center_y"": 219, ""target_x_cm"": 25.26, ""target_y_cm"": -1.19, ""dist_cm"": 25.29, ""region"": ""MID_CENTER"", ""roll_deg"": 170, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;2;ACCEPT;1;;SWEET_PEPPER|SERRANO_PEPPER;0;;7046.74;14.98;24480.65;31542.37;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+6dd0c16cd6;2026-12-01T02:31:44.366367+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-01;4;45;8;Sort one sweet pepper and one serrano pepper.;cam_TC2-01_40afe6;CONSENSUS_5F_YOLO;2;0;1;1;"*   USER_INSTRUCTION: ""Sort one sweet pepper and one serrano pepper.""
+    *   YOLO_VISION_SUMMARY:
+        *   OBJ_1: SWEET_PEPPER (BOT_CENTER, dist=16.4)
+        *   OBJ_2: SERRANO_PEPPER (MID_CENTER, dist=23.5)
+    *   ROBOT_STATE: mode=AUTONOMOUS_HW, holding=null, gripper=32.
+
+    *   Action 1: Sort one sweet pepper.
+        *   Class: SWEET_PEPPER
+        *   Count: 1
+        *   Target Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort one serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+
+    *   SWEET_PEPPER count: 1 (Available: 1)
+    *   SERRANO_PEPPER count: 1 (Available: 1)
+    *   Decision: ACCEPT.
+
+    *   Action 1: `PICK_AND_PLACE`
+        *   `object_class`: ""SWEET_PEPPER""
+        *   `target_tray`: ""SWEET_PEPPER_TRAY""
+        *   `count`: 1
+    *   Action 2: `PICK_AND_PLACE`
+        *   `object_class`: ""SERRANO_PEPPER""
+        *   `target_tray`: ""SERRANO_PEPPER_TRAY""
+        *   `count`: 1
+
+    *   No specific IDs or grid preferences were";1030;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 294, ""center_y"": 399, ""target_x_cm"": 16.38, ""target_y_cm"": 1.25, ""dist_cm"": 16.43, ""region"": ""BOT_CENTER"", ""roll_deg"": 178, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 336, ""center_y"": 257, ""target_x_cm"": 23.53, ""target_y_cm"": -0.73, ""dist_cm"": 23.54, ""region"": ""MID_CENTER"", ""roll_deg"": 164, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;2;ACCEPT;1;;SWEET_PEPPER|SERRANO_PEPPER;0;1;7318.0;2.62;24560.85;31881.46;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+7fa6fbe83a;2026-12-01T02:33:53.444296+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_9947d3;CONSENSUS_5F_YOLO;3;1;2;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO_VISION_SUMMARY:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: JALAPENO_PEPPER (MID_CENTER)
+        *   OBJ_3: SERRANO_PEPPER (MID_CENTER)
+        *   Counts: JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0.
+    *   ROBOT_STATE: mode=""AUTONOMOUS_HW"", holding=null, gripper=32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Action 1: `{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAP";864;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 316, ""center_y"": 288, ""target_x_cm"": 22.1, ""target_y_cm"": 0.18, ""dist_cm"": 22.1, ""region"": ""MID_CENTER"", ""roll_deg"": 32, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 232, ""center_y"": 366, ""target_x_cm"": 18.28, ""target_y_cm"": 4.2, ""dist_cm"": 18.76, ""region"": ""BOT_CENTER"", ""roll_deg"": 43, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER;0;;7741.33;2.73;8832.96;16577.01;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+bdaafbfd24;2026-12-01T02:35:06.818209+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_e6414c;CONSENSUS_5F_YOLO;3;1;2;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO_VISION_SUMMARY:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   ROBOT_STATE: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities):
+        *   Action 1: `count: 1` for JALAPENO_PEPPER.
+        *   Action 2: `count: 2";849;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 319, ""center_y"": 290, ""target_x_cm"": 22.0, ""target_y_cm"": 0.05, ""dist_cm"": 22.0, ""region"": ""MID_CENTER"", ""roll_deg"": 42, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 221, ""center_y"": 373, ""target_x_cm"": 17.92, ""target_y_cm"": 4.75, ""dist_cm"": 18.54, ""region"": ""BOT_CENTER"", ""roll_deg"": 50, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER;0;;6401.25;2.71;8818.88;15222.84;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+b7f85ef4de;2026-12-01T02:36:23.362094+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_b04609;CONSENSUS_5F_YOLO;3;1;2;0;"*   User Instruction: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   ID/Preference: Not specified, but OBJ_2 is the only one.
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   ID/Preference: Not specified.
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities): Jalapeno count 1, Serrano count 2.
+    *   Rule 3 (ID/Preference): No specific ID or grid mentioned in instruction.
+    *   Rule 4 (Availability):";920;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 358, ""center_y"": 292, ""target_x_cm"": 21.9, ""target_y_cm"": -1.75, ""dist_cm"": 21.97, ""region"": ""MID_CENTER"", ""roll_deg"": 34, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 258, ""center_y"": 374, ""target_x_cm"": 17.91, ""target_y_cm"": 2.95, ""dist_cm"": 18.15, ""region"": ""BOT_CENTER"", ""roll_deg"": 47, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;;9406.36;2.83;38339.13;47748.32;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+c1d1fe8a2b;2026-12-01T02:37:33.905764+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_dba1ae;CONSENSUS_5F_YOLO;3;1;2;0;"*   User Instruction: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities):
+        *   Action 1: `count: 1` for JALAPENO_PEPPER.
+        *   Action 2: `count: 2` for SERRANO_PEPPER";869;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 301, ""center_y"": 231, ""target_x_cm"": 24.71, ""target_y_cm"": 0.86, ""dist_cm"": 24.72, ""region"": ""MID_CENTER"", ""roll_deg"": 40, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 198, ""center_y"": 349, ""target_x_cm"": 19.07, ""target_y_cm"": 5.85, ""dist_cm"": 19.95, ""region"": ""BOT_LEFT"", ""roll_deg"": 50, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER;0;;8132.2;2.54;16081.69;24216.43;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+39ec9bf62e;2026-12-01T02:38:46.243234+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_4dc684;CONSENSUS_5F_YOLO;3;1;2;0;"*   User Instruction: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (BOT_LEFT)
+        *   OBJ_2: JALAPENO_PEPPER (MID_CENTER)
+        *   OBJ_3: SERRANO_PEPPER (TOP_CENTER)
+        *   Counts: JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Available: 1 (OBJ_2)
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Available: 2 (OBJ_1, OBJ_3)
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities): Jalapeno count 1, Serrano count";868;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 303, ""center_y"": 251, ""target_x_cm"": 23.8, ""target_y_cm"": 0.77, ""dist_cm"": 23.81, ""region"": ""MID_CENTER"", ""roll_deg"": 37, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 199, ""center_y"": 357, ""target_x_cm"": 18.68, ""target_y_cm"": 5.81, ""dist_cm"": 19.56, ""region"": ""BOT_LEFT"", ""roll_deg"": 49, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;;7168.29;2.46;44071.67;51242.42;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+e0affb75ae;2026-12-01T02:40:09.943316+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_10a6f2;CONSENSUS_5F_YOLO;3;1;2;0;"*   User Instruction: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: JALAPENO_PEPPER (MID_CENTER)
+        *   OBJ_3: SERRANO_PEPPER (TOP_CENTER)
+        *   Counts: JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Available: 1 (OBJ_2)
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Available: 2 (OBJ_1, OBJ_3)
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities): Jalapeno count 1, Serrano count";870;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 331, ""center_y"": 255, ""target_x_cm"": 23.62, ""target_y_cm"": -0.5, ""dist_cm"": 23.63, ""region"": ""MID_CENTER"", ""roll_deg"": 25, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 269, ""center_y"": 359, ""target_x_cm"": 18.67, ""target_y_cm"": 2.41, ""dist_cm"": 18.82, ""region"": ""BOT_CENTER"", ""roll_deg"": 40, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;;6606.21;2.82;43913.19;50522.23;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+ff7abcd5b8;2026-12-01T02:41:21.988641+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_dda591;CONSENSUS_5F_YOLO;3;1;2;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO_VISION_SUMMARY:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   ROBOT_STATE: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities):
+        *   Action 1: `count: 1` for JALAPENO_PEPPER.
+        *   Action 2: `count: 2";849;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 339, ""center_y"": 265, ""target_x_cm"": 23.16, ""target_y_cm"": -0.87, ""dist_cm"": 23.18, ""region"": ""MID_CENTER"", ""roll_deg"": 35, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 255, ""center_y"": 354, ""target_x_cm"": 18.9, ""target_y_cm"": 3.08, ""dist_cm"": 19.15, ""region"": ""BOT_CENTER"", ""roll_deg"": 48, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER;0;;8816.64;15.32;9847.77;18679.73;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+9b2b36fbd7;2026-12-01T02:42:09.928058+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_345fa2;CONSENSUS_5F_YOLO;3;1;2;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO_VISION_SUMMARY:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: JALAPENO_PEPPER (MID_CENTER)
+        *   OBJ_3: SERRANO_PEPPER (MID_RIGHT)
+        *   Counts: JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0.
+    *   ROBOT_STATE: mode=""AUTONOMOUS_HW"", holding=null, gripper=32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Action 1: `{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JAL";861;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 329, ""center_y"": 274, ""target_x_cm"": 22.75, ""target_y_cm"": -0.41, ""dist_cm"": 22.75, ""region"": ""MID_CENTER"", ""roll_deg"": 33, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 268, ""center_y"": 384, ""target_x_cm"": 17.42, ""target_y_cm"": 2.48, ""dist_cm"": 17.6, ""region"": ""BOT_CENTER"", ""roll_deg"": 27, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;;8068.16;11.43;43897.81;51977.4;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+5508cd8c9b;2026-12-01T02:43:13.819769+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_0ffeae;CONSENSUS_5F_YOLO;3;1;2;0;"*   User Instruction: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities):
+        *   Action 1: `count: 1`
+        *   Action 2: `count: 2`
+    *   Rule 3 (IDs/Grid): No specific IDs or grid";880;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 339, ""center_y"": 260, ""target_x_cm"": 23.39, ""target_y_cm"": -0.86, ""dist_cm"": 23.41, ""region"": ""MID_CENTER"", ""roll_deg"": 18, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 254, ""center_y"": 358, ""target_x_cm"": 18.7, ""target_y_cm"": 3.13, ""dist_cm"": 18.96, ""region"": ""BOT_CENTER"", ""roll_deg"": 38, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;;7413.19;3.02;43971.82;51388.03;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+7d6f993e03;2026-12-01T02:45:21.453535+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_56f243;CONSENSUS_5F_YOLO;3;1;2;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO_VISION_SUMMARY:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   ROBOT_STATE: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+
+    *   Jalapeno count: 1 available (OBJ_2). Request: 1. OK.
+    *   Serrano count: 2 available (OBJ_1, OBJ_3). Request: 2. OK.
+
+    *   Action 1: `{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO";827;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 340, ""center_y"": 297, ""target_x_cm"": 21.67, ""target_y_cm"": -0.92, ""dist_cm"": 21.69, ""region"": ""MID_CENTER"", ""roll_deg"": 20, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 228, ""center_y"": 372, ""target_x_cm"": 17.98, ""target_y_cm"": 4.41, ""dist_cm"": 18.51, ""region"": ""BOT_CENTER"", ""roll_deg"": 43, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER;0;;9394.99;2.86;25507.93;34905.78;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+3e92d0c249;2026-12-01T02:46:28.302785+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_4425e8;CONSENSUS_5F_YOLO;3;1;2;0;"*   USER_INSTRUCTION: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO_VISION_SUMMARY:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: JALAPENO_PEPPER (MID_CENTER)
+        *   OBJ_3: SERRANO_PEPPER (MID_CENTER)
+        *   Counts: JALAPENO_PEPPER=1, SERRANO_PEPPER=2, SWEET_PEPPER=0.
+    *   ROBOT_STATE: mode: AUTONOMOUS_HW, holding: null, gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Action 1: `{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAP";865;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 317, ""center_y"": 252, ""target_x_cm"": 23.76, ""target_y_cm"": 0.14, ""dist_cm"": 23.76, ""region"": ""MID_CENTER"", ""roll_deg"": 26, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 271, ""center_y"": 373, ""target_x_cm"": 17.98, ""target_y_cm"": 2.33, ""dist_cm"": 18.13, ""region"": ""BOT_CENTER"", ""roll_deg"": 16, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;1;6715.68;2.86;43791.53;50510.06;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+a518f78f38;2026-12-01T02:48:11.812661+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-02;5;53;9;Pick 1 jalapeno pepper first, then 2 serrano peppers.;cam_TC2-02_f454f3;CONSENSUS_5F_YOLO;3;1;2;0;"*   User Instruction: ""Pick 1 jalapeno pepper first, then 2 serrano peppers.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 2 (OBJ_1, OBJ_3)
+        *   SWEET_PEPPER: 0
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   Availability: 1 available (OBJ_2).
+    *   Action 2: Pick 2 serrano peppers.
+        *   Class: SERRANO_PEPPER
+        *   Count: 2
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   Availability: 2 available (OBJ_1, OBJ_3).
+
+    *   Rule 1 (Sequence): Jalapeno first, then Serrano.
+    *   Rule 2 (Quantities):
+        *   Action 1: `count: 1` for JALAPENO_PEPPER.
+        *   Action 2: `count: 2` for SERRANO_PEPPER";869;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 325, ""center_y"": 303, ""target_x_cm"": 21.39, ""target_y_cm"": -0.23, ""dist_cm"": 21.39, ""region"": ""MID_CENTER"", ""roll_deg"": 29, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 234, ""center_y"": 376, ""target_x_cm"": 17.79, ""target_y_cm"": 4.12, ""dist_cm"": 18.26, ""region"": ""BOT_CENTER"", ""roll_deg"": 40, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;JALAPENO_PEPPER|SERRANO_PEPPER|SERRANO_PEPPER;0;;8227.23;3.65;43877.73;52108.61;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+d8f27b378d;2026-12-01T02:50:24.668230+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-03;6;42;7;Take 2 sweet peppers, one jalapeno pepper.;cam_TC2-03_1868ba;CONSENSUS_5F_YOLO;3;0;1;2;"*   USER_INSTRUCTION: ""Take 2 sweet peppers, one jalapeno pepper.""
+    *   YOLO_VISION_SUMMARY:
+        *   JALAPENO_PEPPER: 0
+        *   SERRANO_PEPPER: 1 (OBJ_2)
+        *   SWEET_PEPPER: 2 (OBJ_1, OBJ_3)
+    *   ROBOT_STATE: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Request 1: 2 sweet peppers.
+        *   Available: 2 sweet peppers (OBJ_1, OBJ_3).
+        *   Action: `PICK_AND_PLACE` for `SWEET_PEPPER`, `count`: 2.
+    *   Request 2: 1 jalapeno pepper.
+        *   Available: 0 jalapeno peppers.
+        *   Constraint: If count is 0, return REJECT.
+
+    *   The user wants 1 jalapeno pepper, but the vision system reports 0 jalapeno peppers.
+    *   Rule 4: ""If the user requests picking a pepper class whose count is 0 in YOLO_VISION_SUMMARY... return `""support_decision"": ""REJECT""`, `""actions"": []`, and explain why in `""reason""`.""
+
+    *   `support_decision`: ""REJECT""
+    *   `reason`: ""The user requested 1 jalapeno pepper, but no jalapeno peppers were detected in the scene.""";1006;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 219, ""center_y"": 402, ""target_x_cm"": 16.15, ""target_y_cm"": 4.89, ""dist_cm"": 16.87, ""region"": ""BOT_CENTER"", ""roll_deg"": 10, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";1;2;ACCEPT;1;;SWEET_PEPPER|SWEET_PEPPER;0;;8996.93;1.56;28105.58;37104.08;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+83e548a695;2026-12-01T02:51:48.335738+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-03;6;42;7;Take 2 sweet peppers, one jalapeno pepper.;cam_TC2-03_f36758;CONSENSUS_5F_YOLO;3;1;0;2;"*   USER_INSTRUCTION: ""Take 2 sweet peppers, one jalapeno pepper.""
+    *   YOLO_VISION_SUMMARY:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 0
+        *   SWEET_PEPPER: 2 (OBJ_1, OBJ_3)
+    *   ROBOT_STATE: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Request 1: 2 sweet peppers.
+        *   Available: 2 sweet peppers (OBJ_1, OBJ_3).
+        *   Action: `PICK_AND_PLACE` for `SWEET_PEPPER`, `count`: 2.
+    *   Request 2: 1 jalapeno pepper.
+        *   Available: 1 jalapeno pepper (OBJ_2).
+        *   Action: `PICK_AND_PLACE` for `JALAPENO_PEPPER`, `count`: 1.
+
+    *   Action 1: `PICK_AND_PLACE`
+        *   `object_class`: ""SWEET_PEPPER""
+        *   `target_tray`: ""SWEET_PEPPER_TRAY""
+        *   `count`: 2
+    *   Action 2: `PICK_AND_PLACE`
+        *   `object_class`: ""JALAPENO_PEPPER""
+        *   `target";848;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 221, ""center_y"": 408, ""target_x_cm"": 15.85, ""target_y_cm"": 4.8, ""dist_cm"": 16.56, ""region"": ""BOT_CENTER"", ""roll_deg"": 13, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 423, ""center_y"": 277, ""target_x_cm"": 22.56, ""target_y_cm"": -4.84, ""dist_cm"": 23.07, ""region"": ""MID_CENTER"", ""roll_deg"": 67, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;SWEET_PEPPER|SWEET_PEPPER|JALAPENO_PEPPER;0;1;7407.15;3.11;43880.76;51291.02;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+4cdab98dd0;2026-12-01T02:53:18.693340+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC2-03;6;42;7;Take 2 sweet peppers, one jalapeno pepper.;cam_TC2-03_7ff819;CONSENSUS_5F_YOLO;3;1;0;2;"*   User Instruction: ""Take 2 sweet peppers, one jalapeno pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_2)
+        *   SERRANO_PEPPER: 0
+        *   SWEET_PEPPER: 2 (OBJ_1, OBJ_3)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Sweet Peppers: User wants 2. Vision shows 2 (OBJ_1, OBJ_3).
+    *   Jalapeno Peppers: User wants 1. Vision shows 1 (OBJ_2).
+    *   Total items available match the request.
+
+    *   Action 1: Pick 2 sweet peppers.
+        *   Skill: `PICK_AND_PLACE`
+        *   `object_class`: `SWEET_PEPPER`
+        *   `target_tray`: `SWEET_PEPPER_TRAY`
+        *   `count`: 2
+    *   Action 2: Pick 1 jalapeno pepper.
+        *   Skill: `PICK_AND_PLACE`
+        *   `object_class`: `JALAPENO_PEPPER`
+        *   `target_tray`: `JALAPENO_PEPPER_TRAY`
+        *   `count`: 1
+
+    *   Rule 1 (Sequence): Sweet peppers first, then jalap";906;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_1"", ""OBJ_3""], ""target_object_id"": ""OBJ_1"", ""center_x"": 296, ""center_y"": 402, ""target_x_cm"": 16.23, ""target_y_cm"": 1.15, ""dist_cm"": 16.27, ""region"": ""BOT_CENTER"", ""roll_deg"": 177, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 484, ""center_y"": 298, ""target_x_cm"": 21.51, ""target_y_cm"": -7.89, ""dist_cm"": 22.91, ""region"": ""MID_RIGHT"", ""roll_deg"": 58, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";2;3;ACCEPT;1;;SWEET_PEPPER|SWEET_PEPPER|JALAPENO_PEPPER;0;;7214.46;2.89;43833.53;51050.88;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+352f9219ce;2026-12-01T02:55:11.858990+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-01;7;71;13;Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.;cam_TC3-01_871c9d;CONSENSUS_5F_YOLO;3;1;1;1;"*   User Instruction: ""Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: JALAPENO_PEPPER (MID_CENTER)
+        *   OBJ_3: SWEET_PEPPER (MID_CENTER)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   ID/Preference: Not specified, but OBJ_2 is the jalapeno.
+    *   Action 2: Pick 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 3: Pick 1 sweet pepper.
+        *   Class: SWEET_PEPPER
+        *   Count: 1
+        *   Target Tray: SWEET_PEPPER_TRAY
+
+    *   JALAPENO_PEPPER: 1 available (OBJ_2).
+    *   SER";883;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 221, ""center_y"": 250, ""target_x_cm"": 23.83, ""target_y_cm"": 4.63, ""dist_cm"": 24.28, ""region"": ""MID_CENTER"", ""roll_deg"": 49, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 337, ""center_y"": 426, ""target_x_cm"": 15.3, ""target_y_cm"": -0.82, ""dist_cm"": 15.32, ""region"": ""BOT_CENTER"", ""roll_deg"": 170, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 426, ""center_y"": 229, ""target_x_cm"": 24.52, ""target_y_cm"": -4.97, ""dist_cm"": 25.02, ""region"": ""MID_CENTER"", ""roll_deg"": 89, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;3;ACCEPT;1;JALAPENO_PEPPER|SERRANO_PEPPER|SWEET_PEPPER;JALAPENO_PEPPER|SERRANO_PEPPER;0;;12776.15;3.53;24619.35;37399.04;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+b14c495f94;2026-12-01T02:56:26.904448+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-01;7;71;13;Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.;cam_TC3-01_e3f70c;CONSENSUS_5F_YOLO;3;1;1;1;"*   User Instruction: ""Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: SWEET_PEPPER (MID_CENTER)
+        *   OBJ_3: JALAPENO_PEPPER (MID_LEFT)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   ID: OBJ_3 (since it's the only jalapeno)
+    *   Action 2: Pick 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+        *   ID: OBJ_1 (since it's the only serrano)
+    *   Action 3: Pick 1 sweet pepper.
+        *   Class: SWEET_PEPPER
+        *   Count: 1
+        *   Target Tray: SWEET_PEPPER_TRAY
+        *   ID: OBJ";878;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 179, ""center_y"": 260, ""target_x_cm"": 23.35, ""target_y_cm"": 6.71, ""dist_cm"": 24.29, ""region"": ""MID_LEFT"", ""roll_deg"": 52, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 291, ""center_y"": 432, ""target_x_cm"": 14.99, ""target_y_cm"": 1.41, ""dist_cm"": 15.06, ""region"": ""BOT_CENTER"", ""roll_deg"": 4, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 387, ""center_y"": 251, ""target_x_cm"": 23.49, ""target_y_cm"": -3.1, ""dist_cm"": 23.69, ""region"": ""MID_CENTER"", ""roll_deg"": 91, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;3;ACCEPT;1;JALAPENO_PEPPER|SERRANO_PEPPER|SWEET_PEPPER;JALAPENO_PEPPER|SERRANO_PEPPER|SWEET_PEPPER;1;1;7655.62;3.82;43846.85;51506.29;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+eb9736e34a;2026-12-01T02:57:30.689453+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-01;7;71;13;Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.;cam_TC3-01_09fc05;CONSENSUS_5F_YOLO;3;1;1;1;"*   User Instruction: ""Pick 1 jalapeno pepper, then 1 serrano pepper, and 1 sweet pepper last.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (BOT_CENTER)
+        *   OBJ_2: SWEET_PEPPER (MID_RIGHT)
+        *   OBJ_3: JALAPENO_PEPPER (MID_CENTER)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Pick 1 jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+        *   ID/Region: Not specified, but OBJ_3 is the jalapeno.
+    *   Action 2: Pick 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 3: Pick 1 sweet pepper.
+        *   Class: SWEET_PEPPER
+        *   Count: 1
+        *   Target Tray: SWEET_PEPPER_TRAY
+
+    *   JALAPENO_PEPPER: 1 available (OBJ_3).
+    *   SER";878;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 243, ""center_y"": 243, ""target_x_cm"": 24.16, ""target_y_cm"": 3.57, ""dist_cm"": 24.42, ""region"": ""MID_CENTER"", ""roll_deg"": 47, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 354, ""center_y"": 419, ""target_x_cm"": 15.66, ""target_y_cm"": -1.64, ""dist_cm"": 15.75, ""region"": ""BOT_CENTER"", ""roll_deg"": 165, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_2""], ""target_object_id"": ""OBJ_2"", ""center_x"": 432, ""center_y"": 247, ""target_x_cm"": 23.67, ""target_y_cm"": -5.27, ""dist_cm"": 24.25, ""region"": ""MID_RIGHT"", ""roll_deg"": 80, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;3;ACCEPT;1;JALAPENO_PEPPER|SERRANO_PEPPER|SWEET_PEPPER;JALAPENO_PEPPER|SERRANO_PEPPER|SWEET_PEPPER;1;;6591.88;3.65;43792.98;50388.52;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+b4a236c8b1;2026-12-01T03:00:13.236467+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_c9667c;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_4)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_5)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: 1 Serrano Pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: 1 Jalapeno Pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *";548;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 355, ""center_y"": 414, ""target_x_cm"": 15.91, ""target_y_cm"": -1.69, ""dist_cm"": 16.0, ""region"": ""BOT_CENTER"", ""roll_deg"": 173, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_4""], ""target_object_id"": ""OBJ_4"", ""center_x"": 261, ""center_y"": 243, ""target_x_cm"": 24.16, ""target_y_cm"": 2.72, ""dist_cm"": 24.31, ""region"": ""MID_CENTER"", ""roll_deg"": 59, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3""], ""target_object_id"": ""OBJ_2"", ""center_x"": 464, ""center_y"": 293, ""target_x_cm"": 21.47, ""target_y_cm"": -6.88, ""dist_cm"": 22.55, ""region"": ""MID_RIGHT"", ""roll_deg"": 175, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER|SWEET_PEPPER|SWEET_PEPPER;0;;5625.41;3.75;48010.09;53639.26;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+0fe1432975;2026-12-01T03:02:20.762338+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_189dbe;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_4)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_5)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: 1 Serrano Pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: 1 Jalapeno Pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *";548;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 403, ""center_y"": 431, ""target_x_cm"": 14.99, ""target_y_cm"": -4.05, ""dist_cm"": 15.53, ""region"": ""BOT_CENTER"", ""roll_deg"": 162, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_4""], ""target_object_id"": ""OBJ_4"", ""center_x"": 223, ""center_y"": 255, ""target_x_cm"": 23.6, ""target_y_cm"": 4.54, ""dist_cm"": 24.03, ""region"": ""MID_CENTER"", ""roll_deg"": 64, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3""], ""target_object_id"": ""OBJ_2"", ""center_x"": 440, ""center_y"": 286, ""target_x_cm"": 21.82, ""target_y_cm"": -5.68, ""dist_cm"": 22.55, ""region"": ""MID_RIGHT"", ""roll_deg"": 176, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER|SWEET_PEPPER|SWEET_PEPPER;0;;5623.95;3.83;47966.45;53594.23;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+0cd9457c2b;2026-12-01T03:04:11.306111+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_96700a;CONSENSUS_5F_YOLO;4;1;1;2;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (1)
+        *   OBJ_2: SWEET_PEPPER (1)
+        *   OBJ_3: JALAPENO_PEPPER (1)
+        *   OBJ_4: SWEET_PEPPER (1)
+        *   Total: 1 Serrano, 1 Jalapeno, 2 Sweet.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: One serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: One jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 3: 2 sweet peppers.
+        *";713;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 318, ""center_y"": 409, ""target_x_cm"": 16.18, ""target_y_cm"": 0.1, ""dist_cm"": 16.18, ""region"": ""BOT_CENTER"", ""roll_deg"": 175, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 168, ""center_y"": 232, ""target_x_cm"": 24.68, ""target_y_cm"": 7.26, ""dist_cm"": 25.73, ""region"": ""MID_LEFT"", ""roll_deg"": 73, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 390, ""center_y"": 278, ""target_x_cm"": 22.24, ""target_y_cm"": -3.25, ""dist_cm"": 22.48, ""region"": ""MID_CENTER"", ""roll_deg"": 167, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER|JALAPENO_PEPPER|SWEET_PEPPER|SWEET_PEPPER;0;;6264.86;4.74;60000.03;66269.63;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+15c54e7ab7;2026-12-01T03:06:00.662596+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_35b68a;CONSENSUS_5F_YOLO;4;1;1;2;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (1 available)
+        *   OBJ_2: SWEET_PEPPER (1 available)
+        *   OBJ_3: JALAPENO_PEPPER (1 available)
+        *   OBJ_4: SWEET_PEPPER (1 available)
+        *   Total: 1 Serrano, 1 Jalapeno, 2 Sweet.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: One serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: One jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 3: 2 sweet peppers";742;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 359, ""center_y"": 415, ""target_x_cm"": 15.86, ""target_y_cm"": -1.88, ""dist_cm"": 15.97, ""region"": ""BOT_CENTER"", ""roll_deg"": 167, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 251, ""center_y"": 240, ""target_x_cm"": 24.3, ""target_y_cm"": 3.19, ""dist_cm"": 24.51, ""region"": ""MID_CENTER"", ""roll_deg"": 58, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 484, ""center_y"": 297, ""target_x_cm"": 21.26, ""target_y_cm"": -7.89, ""dist_cm"": 22.68, ""region"": ""MID_RIGHT"", ""roll_deg"": 153, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER;0;;8366.04;4.69;8861.0;17231.73;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+216016b53c;2026-12-01T03:06:56.711866+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_06ee1d;CONSENSUS_5F_YOLO;4;1;1;2;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (1)
+        *   OBJ_2: SWEET_PEPPER (1)
+        *   OBJ_3: JALAPENO_PEPPER (1)
+        *   OBJ_4: SWEET_PEPPER (1)
+        *   Total: 1 Serrano, 1 Jalapeno, 2 Sweet.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: One serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: One jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 3: 2 sweet peppers.
+        *   Class:";722;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 407, ""center_y"": 406, ""target_x_cm"": 16.27, ""target_y_cm"": -4.21, ""dist_cm"": 16.81, ""region"": ""BOT_CENTER"", ""roll_deg"": 158, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 269, ""center_y"": 235, ""target_x_cm"": 24.53, ""target_y_cm"": 2.34, ""dist_cm"": 24.64, ""region"": ""MID_CENTER"", ""roll_deg"": 36, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 495, ""center_y"": 281, ""target_x_cm"": 22.02, ""target_y_cm"": -8.44, ""dist_cm"": 23.58, ""region"": ""MID_RIGHT"", ""roll_deg"": 152, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER|JALAPENO_PEPPER|SWEET_PEPPER;0;;7481.84;3.7;41455.81;48941.35;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+17b29be889;2026-12-01T03:08:16.365174+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_bd2678;CONSENSUS_5F_YOLO;4;1;1;2;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (1)
+        *   OBJ_2: SWEET_PEPPER (1)
+        *   OBJ_3: JALAPENO_PEPPER (1)
+        *   OBJ_4: SWEET_PEPPER (1)
+        *   Total: 1 Serrano, 1 Jalapeno, 2 Sweet.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: One serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: One jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 3: 2 sweet peppers.
+        *";713;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 314, ""center_y"": 410, ""target_x_cm"": 16.13, ""target_y_cm"": 0.29, ""dist_cm"": 16.13, ""region"": ""BOT_CENTER"", ""roll_deg"": 176, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 237, ""center_y"": 235, ""target_x_cm"": 24.53, ""target_y_cm"": 3.86, ""dist_cm"": 24.83, ""region"": ""MID_CENTER"", ""roll_deg"": 56, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 449, ""center_y"": 312, ""target_x_cm"": 20.57, ""target_y_cm"": -6.15, ""dist_cm"": 21.47, ""region"": ""MID_RIGHT"", ""roll_deg"": 170, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER|JALAPENO_PEPPER|SWEET_PEPPER|SWEET_PEPPER;0;;6587.55;3.76;60119.3;66710.61;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+547abb49ce;2026-12-01T03:09:39.211875+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_5f42a1;CONSENSUS_5F_YOLO;4;1;1;2;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (1)
+        *   OBJ_2: SWEET_PEPPER (1)
+        *   OBJ_3: JALAPENO_PEPPER (1)
+        *   OBJ_4: SWEET_PEPPER (1)
+        *   Total: 1 Serrano, 1 Jalapeno, 2 Sweet.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: One serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: One jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 3: 2 sweet peppers.
+        *";713;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 283, ""center_y"": 434, ""target_x_cm"": 14.88, ""target_y_cm"": 1.8, ""dist_cm"": 14.99, ""region"": ""BOT_CENTER"", ""roll_deg"": 169, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 166, ""center_y"": 248, ""target_x_cm"": 23.92, ""target_y_cm"": 7.36, ""dist_cm"": 25.03, ""region"": ""MID_LEFT"", ""roll_deg"": 74, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 386, ""center_y"": 329, ""target_x_cm"": 19.82, ""target_y_cm"": -3.1, ""dist_cm"": 20.06, ""region"": ""BOT_CENTER"", ""roll_deg"": 174, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER;0;;8517.76;4.11;8935.51;17457.38;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+1739c65b3f;2026-12-01T03:10:26.061464+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-02;8;65;11;Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.;cam_TC3-02_769ebe;CONSENSUS_5F_YOLO;4;1;1;2;"*   User Instruction: ""Take one serrano pepper, one jalapeno pepper, and 2 sweet pepper.""
+    *   YOLO Vision Summary:
+        *   OBJ_1: SERRANO_PEPPER (1)
+        *   OBJ_2: SWEET_PEPPER (1)
+        *   OBJ_3: JALAPENO_PEPPER (1)
+        *   OBJ_4: SWEET_PEPPER (1)
+        *   Total: 1 Serrano, 1 Jalapeno, 2 Sweet.
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: One serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count: 1
+        *   Target Tray: SERRANO_PEPPER_TRAY
+    *   Action 2: One jalapeno pepper.
+        *   Class: JALAPENO_PEPPER
+        *   Count: 1
+        *   Target Tray: JALAPENO_PEPPER_TRAY
+    *   Action 3: 2 sweet peppers.
+        *";713;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 304, ""center_y"": 431, ""target_x_cm"": 15.05, ""target_y_cm"": 0.78, ""dist_cm"": 15.07, ""region"": ""BOT_CENTER"", ""roll_deg"": 170, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_3""], ""target_object_id"": ""OBJ_3"", ""center_x"": 168, ""center_y"": 246, ""target_x_cm"": 24.01, ""target_y_cm"": 7.26, ""dist_cm"": 25.08, ""region"": ""MID_LEFT"", ""roll_deg"": 75, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 2, ""requested_count"": 2, ""planned_object_ids"": [""OBJ_2"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 383, ""center_y"": 312, ""target_x_cm"": 20.64, ""target_y_cm"": -2.94, ""dist_cm"": 20.85, ""region"": ""MID_CENTER"", ""roll_deg"": 177, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;4;ACCEPT;1;SWEET_PEPPER|JALAPENO_PEPPER;SERRANO_PEPPER|JALAPENO_PEPPER|SWEET_PEPPER|SWEET_PEPPER;0;0;8526.87;4.1;59943.01;68473.98;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+c071b4b40a;2026-12-01T03:13:05.037246+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-03;9;74;13;Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.;cam_TC3-03_5189ea;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_5)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_4)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Sort 3 sweet peppers.
+        *   Class: SWEET_PEPPER
+        *   Count: 3
+        *   Target Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *";546;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 3, ""requested_count"": 3, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 345, ""center_y"": 301, ""target_x_cm"": 21.18, ""target_y_cm"": -1.15, ""dist_cm"": 21.21, ""region"": ""MID_CENTER"", ""roll_deg"": 12, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 365, ""center_y"": 436, ""target_x_cm"": 14.77, ""target_y_cm"": -2.19, ""dist_cm"": 14.93, ""region"": ""BOT_CENTER"", ""roll_deg"": 155, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_5""], ""target_object_id"": ""OBJ_5"", ""center_x"": 316, ""center_y"": 166, ""target_x_cm"": 27.73, ""target_y_cm"": 0.19, ""dist_cm"": 27.73, ""region"": ""MID_CENTER"", ""roll_deg"": 179, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;5;ACCEPT;1;SERRANO_PEPPER;SWEET_PEPPER|SWEET_PEPPER|SWEET_PEPPER|SERRANO_PEPPER|JALAPENO_PEPPER;0;;7284.32;15.74;75591.47;82891.53;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+8ba458ca90;2026-12-01T03:15:30.280363+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-03;9;74;13;Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.;cam_TC3-03_785d4c;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_5)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_4)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Sort 3 sweet peppers.
+        *   Class: SWEET_PEPPER
+        *   Count: 3
+        *   Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *   Count";547;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 3, ""requested_count"": 3, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 197, ""center_y"": 306, ""target_x_cm"": 20.86, ""target_y_cm"": 5.84, ""dist_cm"": 21.66, ""region"": ""MID_LEFT"", ""roll_deg"": 107, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 433, ""center_y"": 434, ""target_x_cm"": 14.79, ""target_y_cm"": -5.54, ""dist_cm"": 15.79, ""region"": ""BOT_RIGHT"", ""roll_deg"": 145, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_5""], ""target_object_id"": ""OBJ_5"", ""center_x"": 348, ""center_y"": 149, ""target_x_cm"": 28.55, ""target_y_cm"": -1.31, ""dist_cm"": 28.58, ""region"": ""TOP_CENTER"", ""roll_deg"": 163, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;5;ACCEPT;1;SERRANO_PEPPER;SWEET_PEPPER|SWEET_PEPPER|JALAPENO_PEPPER;0;;6394.54;5.25;41339.3;47739.09;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+12faf7f83e;2026-12-01T03:16:51.114371+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-03;9;74;13;Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.;cam_TC3-03_915182;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_5)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_4)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Sort 3 sweet peppers.
+        *   Class: SWEET_PEPPER
+        *   Count: 3
+        *   Target Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *";546;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 3, ""requested_count"": 3, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 168, ""center_y"": 341, ""target_x_cm"": 19.12, ""target_y_cm"": 7.34, ""dist_cm"": 20.48, ""region"": ""BOT_LEFT"", ""roll_deg"": 110, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 378, ""center_y"": 436, ""target_x_cm"": 14.76, ""target_y_cm"": -2.82, ""dist_cm"": 15.03, ""region"": ""BOT_CENTER"", ""roll_deg"": 160, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_5""], ""target_object_id"": ""OBJ_5"", ""center_x"": 340, ""center_y"": 186, ""target_x_cm"": 26.79, ""target_y_cm"": -0.92, ""dist_cm"": 26.81, ""region"": ""MID_CENTER"", ""roll_deg"": 169, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;5;ACCEPT;1;SERRANO_PEPPER;SWEET_PEPPER|SWEET_PEPPER|JALAPENO_PEPPER;0;;5810.05;4.73;39068.59;44883.36;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+aead00a857;2026-12-01T03:18:37.798434+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-03;9;74;13;Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.;cam_TC3-03_01b3d9;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_5)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_4)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Sort 3 sweet peppers.
+        *   Class: SWEET_PEPPER
+        *   Count: 3
+        *   Target Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *";546;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 3, ""requested_count"": 3, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 214, ""center_y"": 344, ""target_x_cm"": 19.04, ""target_y_cm"": 5.05, ""dist_cm"": 19.7, ""region"": ""BOT_CENTER"", ""roll_deg"": 100, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 452, ""center_y"": 445, ""target_x_cm"": 14.18, ""target_y_cm"": -6.52, ""dist_cm"": 15.61, ""region"": ""BOT_RIGHT"", ""roll_deg"": 177, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_5""], ""target_object_id"": ""OBJ_5"", ""center_x"": 370, ""center_y"": 186, ""target_x_cm"": 26.8, ""target_y_cm"": -2.32, ""dist_cm"": 26.9, ""region"": ""MID_CENTER"", ""roll_deg"": 157, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;5;ACCEPT;1;SERRANO_PEPPER;SWEET_PEPPER|SWEET_PEPPER|SWEET_PEPPER|SERRANO_PEPPER;0;;6825.27;3.83;56832.1;63661.21;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.
+c9b0c4d481;2026-12-01T03:21:38.554426+00:00;MODEL_BY_MODEL;0.40.19;gemma4:12b;AUTONOMOUS_MODEL_BY_MODEL;0;1;TC3-03;9;74;13;Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.;cam_TC3-03_2e174d;CONSENSUS_5F_YOLO;5;1;1;3;"*   User Instruction: ""Sort 3 sweet peppers first, then 1 serrano peppers, and 1 jalapeno pepper.""
+    *   YOLO Vision Summary:
+        *   JALAPENO_PEPPER: 1 (OBJ_5)
+        *   SERRANO_PEPPER: 1 (OBJ_1)
+        *   SWEET_PEPPER: 3 (OBJ_2, OBJ_3, OBJ_4)
+    *   Robot State: Mode: AUTONOMOUS_HW, Holding: null, Gripper: 32.
+
+    *   Action 1: Sort 3 sweet peppers.
+        *   Class: SWEET_PEPPER
+        *   Count: 3
+        *   Target Tray: SWEET_PEPPER_TRAY
+    *   Action 2: Sort 1 serrano pepper.
+        *   Class: SERRANO_PEPPER
+        *";546;1;1;ACCEPT;"{""support_decision"": ""ACCEPT"", ""reason"": ""Ordered fallback plan generated."", ""actions"": [{""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SWEET_PEPPER"", ""target_tray"": ""SWEET_PEPPER_TRAY"", ""count"": 3, ""requested_count"": 3, ""planned_object_ids"": [""OBJ_2"", ""OBJ_3"", ""OBJ_4""], ""target_object_id"": ""OBJ_2"", ""center_x"": 236, ""center_y"": 338, ""target_x_cm"": 19.36, ""target_y_cm"": 3.98, ""dist_cm"": 19.76, ""region"": ""BOT_CENTER"", ""roll_deg"": 88, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""SERRANO_PEPPER"", ""target_tray"": ""SERRANO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_1""], ""target_object_id"": ""OBJ_1"", ""center_x"": 442, ""center_y"": 447, ""target_x_cm"": 14.09, ""target_y_cm"": -6.02, ""dist_cm"": 15.32, ""region"": ""BOT_RIGHT"", ""roll_deg"": 3, ""ik_reachable"": 1, ""fk_verified"": 1}}, {""skill"": ""PICK_AND_PLACE"", ""parameters"": {""object_class"": ""JALAPENO_PEPPER"", ""target_tray"": ""JALAPENO_PEPPER_TRAY"", ""count"": 1, ""requested_count"": 1, ""planned_object_ids"": [""OBJ_5""], ""target_object_id"": ""OBJ_5"", ""center_x"": 345, ""center_y"": 166, ""target_x_cm"": 27.73, ""target_y_cm"": -1.16, ""dist_cm"": 27.75, ""region"": ""MID_CENTER"", ""roll_deg"": 165, ""ik_reachable"": 1, ""fk_verified"": 1}}]}";3;5;ACCEPT;1;SERRANO_PEPPER;SWEET_PEPPER|SWEET_PEPPER|SWEET_PEPPER|JALAPENO_PEPPER;0;0;8474.75;4.32;63486.62;71965.69;0.0;0.0;0.0;0.0;0;0;0;0.0;COMPLETED;Ordered fallback plan generated.

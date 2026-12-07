@@ -1,0 +1,2 @@
+generated_at_utc,ollama_version,model,total_runs,json_valid_pct,fallback_rate_pct,decision_accuracy_pct,sequence_accuracy_pct,user_eval_pass_rate_pct,mean_prompt_tokens,mean_completion_tokens,mean_tokens_per_sec,mean_t1_t0_ms,p95_t1_t0_ms,mean_t2_t1_ms,mean_t3_t2_ms,mean_t3_t0_ms
+2026-12-01T01:25:33.124875+00:00,0.24.0,llama3.2-vision:11b,62,100.0,0.0,98.39,8.06,66.67,1612.42,183.06,99.67,7640.46,9792.5,4.09,35750.05,43394.6
