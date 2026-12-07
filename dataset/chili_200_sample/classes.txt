@@ -1,0 +1,5 @@
+jalapeno_chili_pepper
+serano_chili_pepper
+yellow_sweet_pepper
+orange_sweet_pepper
+red_sweet_pepper

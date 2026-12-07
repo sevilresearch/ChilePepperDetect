@@ -1,0 +1,155 @@
+{
+  "version": "3.3.10",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "orange_sweet_pepper",
+      "score": null,
+      "points": [
+        [
+          167.0,
+          35.0
+        ],
+        [
+          277.0,
+          35.0
+        ],
+        [
+          277.0,
+          235.0
+        ],
+        [
+          167.0,
+          235.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "yellow_sweet_pepper",
+      "score": null,
+      "points": [
+        [
+          486.0,
+          19.0
+        ],
+        [
+          610.0,
+          19.0
+        ],
+        [
+          610.0,
+          189.0
+        ],
+        [
+          486.0,
+          189.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "serano_chili_pepper",
+      "score": null,
+      "points": [
+        [
+          332.0,
+          84.0
+        ],
+        [
+          415.0,
+          84.0
+        ],
+        [
+          415.0,
+          330.0
+        ],
+        [
+          332.0,
+          330.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "red_sweet_pepper",
+      "score": null,
+      "points": [
+        [
+          447.0,
+          181.0
+        ],
+        [
+          568.0,
+          181.0
+        ],
+        [
+          568.0,
+          369.0
+        ],
+        [
+          447.0,
+          369.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "jalapeno_chili_pepper",
+      "score": null,
+      "points": [
+        [
+          66.0,
+          179.0
+        ],
+        [
+          231.0,
+          179.0
+        ],
+        [
+          231.0,
+          379.0
+        ],
+        [
+          66.0,
+          379.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "dofbot_chili_peppers_img3.jpg",
+  "imageData": null,
+  "imageHeight": 480,
+  "imageWidth": 640
+}

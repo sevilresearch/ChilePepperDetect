@@ -1,0 +1,155 @@
+{
+  "version": "3.3.10",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "jalapeno_chili_pepper",
+      "score": null,
+      "points": [
+        [
+          29.497206703910592,
+          196.9832402234637
+        ],
+        [
+          245.13966480446928,
+          196.9832402234637
+        ],
+        [
+          245.13966480446928,
+          380.78212290502796
+        ],
+        [
+          29.497206703910592,
+          380.78212290502796
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "serano_chili_pepper",
+      "score": null,
+      "points": [
+        [
+          306.59217877094966,
+          85.2513966480447
+        ],
+        [
+          388.7150837988827,
+          85.2513966480447
+        ],
+        [
+          388.7150837988827,
+          331.6201117318436
+        ],
+        [
+          306.59217877094966,
+          331.6201117318436
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "orange_sweet_pepper",
+      "score": null,
+      "points": [
+        [
+          133.96648044692736,
+          21.56424581005588
+        ],
+        [
+          258.5474860335195,
+          21.56424581005588
+        ],
+        [
+          258.5474860335195,
+          215.9776536312849
+        ],
+        [
+          133.96648044692736,
+          215.9776536312849
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "yellow_sweet_pepper",
+      "score": null,
+      "points": [
+        [
+          495.97765363128497,
+          32.178770949720686
+        ],
+        [
+          611.0614525139665,
+          32.178770949720686
+        ],
+        [
+          611.0614525139665,
+          214.86033519553072
+        ],
+        [
+          495.97765363128497,
+          214.86033519553072
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "red_sweet_pepper",
+      "score": null,
+      "points": [
+        [
+          412.7374301675977,
+          216.53631284916202
+        ],
+        [
+          556.8715083798883,
+          216.53631284916202
+        ],
+        [
+          556.8715083798883,
+          412.6256983240224
+        ],
+        [
+          412.7374301675977,
+          412.6256983240224
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "dofbot_chili_peppers_img1.jpg",
+  "imageData": null,
+  "imageHeight": 480,
+  "imageWidth": 640
+}
